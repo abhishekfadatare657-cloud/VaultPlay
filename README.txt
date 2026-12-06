@@ -93,3 +93,12 @@ LIMITATIONS
   model after a page reload. Existing app backup does not embed the GLB file.
 - Fashion Studio 3D clothing references are thumbnails only until fitted 3D
   clothing assets and a garment-fitting pipeline are added.
+
+
+VERSION 5.0 UPDATE
+- Restores portrait-primary app orientation and removes the Fashion Studio game, its navigation and its associated animation studio screens.
+- Performer cards now open a profile detail view and show videos assigned to that profile.
+- Video playback now opens inside VaultPlay with native controls, fullscreen support where available, playback speed and format-error guidance.
+- The existing localStorage key vaultplay_complete_v3 is intentionally unchanged so existing profile images, PIN, settings and stored data remain available.
+- Video selections still use temporary browser object URLs and remain session-only; reselect videos after closing/reopening the app.
+- Export a backup before updating. Never upload private media or backup files to a public GitHub repository.
