@@ -10,3 +10,16 @@
 .profile-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.profile-card{min-height:100%;border-radius:14px;cursor:pointer;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}.profile-card:active{transform:scale(.985)}.profile-card:hover{border-color:var(--gold);box-shadow:0 8px 24px #0008}.profile-image{height:clamp(190px,25vw,280px)}.profile-info{padding:15px}.profile-name{font-size:15px;line-height:1.35}.profile-meta{font-size:11px}.profile-video-count{display:inline-flex;margin-top:9px;padding:4px 9px;border-radius:20px;background:#35121f;border:1px solid #71404e;color:var(--gold2);font-size:11px}.profile-actions{gap:7px}.tiny-btn{font-size:11px;padding:7px 9px}.detail-video-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px}.detail-video-heading h3{margin:0}.detail-video-heading strong{font-size:12px;color:var(--gold2)}.detail-add-video{margin-top:10px}.detail-videos{margin-top:12px}
 @media(max-width:700px){.profile-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.profile-image{height:clamp(155px,48vw,230px)}.profile-info{padding:10px}.profile-actions .tiny-btn{font-size:10px;padding:6px 7px}}
 @media(max-width:360px){.profile-grid{grid-template-columns:1fr}.profile-image{height:260px}}
+
+/* VAULTPLAY profile detail: dedicated full-screen page */
+.profile-detail-page{padding:0!important;align-items:stretch!important;justify-content:stretch!important;background:#080809!important;z-index:250!important}
+.profile-detail-page .dialog-card{width:100%;max-width:none;height:100dvh;max-height:none;border:0;border-radius:0;overflow-y:auto;display:grid;grid-template-columns:minmax(260px,42%) minmax(0,1fr);align-items:start;gap:clamp(18px,4vw,54px);padding:clamp(20px,5vw,64px);background:radial-gradient(ellipse at 15% 10%,#34101c 0,transparent 45%),#0d0b0d}
+.profile-detail-page .dialog-card>.dialog-close{position:fixed;right:18px;top:16px;width:44px;height:44px;font-size:28px}
+.profile-detail-page .detail-portrait{height:min(76dvh,760px);min-height:320px;border:1px solid #684b39;border-radius:14px;position:sticky;top:20px}
+.profile-detail-page .detail-portrait img{height:100%;min-height:0;object-fit:contain;background:#050505}
+.profile-detail-page .detail-content{padding:28px 55px 50px 0;max-width:850px}
+.profile-detail-page .detail-content h2{font-size:clamp(30px,4vw,48px)}
+.profile-detail-page .detail-videos{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.profile-detail-page .detail-video{min-height:54px}
+body.profile-detail-open{overflow:hidden}
+@media(max-width:700px){.profile-detail-page .dialog-card{grid-template-columns:1fr;gap:14px;padding:16px; padding-top:70px}.profile-detail-page .detail-portrait{position:relative;top:auto;height:48vh;min-height:260px}.profile-detail-page .detail-content{padding:10px 2px 40px}.profile-detail-page .dialog-card>.dialog-close{position:fixed;top:12px;right:12px}}

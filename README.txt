@@ -1,22 +1,20 @@
 VAULTPLAY — THE QUEEN'S SECRET VAULT
-Version 6.0 — Profile Gallery & Video Assignment Upgrade
+PROFILE GALLERY UPDATE v7
 
-Updates
-- Enlarged profile cards with larger portrait areas and responsive 2-column mobile layout.
-- Replaced the 50 fictional names with 50 well-known adult performer names.
-- Google Images shortcut searches the performer's name plus a portrait query. It intentionally avoids explicit sexual search terms.
-- Profile cards open a profile detail page with portrait, assigned-video count, all attached session videos, and an Add Videos to This Profile control.
-- Existing Add photo, Paste image, and Image search controls retained.
-- Existing local storage key and non-profile features retained.
+This ZIP contains the website files. Upload the contents of this folder directly into the root of your existing GitHub repository (replace the old files), commit to the existing main branch, and wait for GitHub Pages to deploy.
 
-Install
-1. Extract this ZIP.
-2. Upload the contents of VAULTPLAY_COMPLETE to the root of your existing GitHub repository on main.
-3. Replace the existing project files and commit.
-4. Keep GitHub Pages set to main / root.
+Included updates:
+- Updated 50 preset female performer profile names.
+- Five taps on the battery ring reveal the PIN panel.
+- Profile cards open a dedicated full-screen profile page.
+- Profile image search opens Google Images with the profile name and a neutral portrait query.
+- Choose Image and Paste Image controls remain available on each profile card.
+- Clipboard image paste uses the currently selected profile; Android/browser clipboard permissions may limit access.
+- Profile-specific video attachment, large video player, playback speed and fullscreen.
+- Video counts refresh when videos are assigned, added, or removed.
 
-Notes
-- Profile images and PIN remain stored locally in the browser.
-- Video files are session-only browser selections; select them again after reopening the app.
-- Google Images results are external and controlled by Google.
-- Existing local data should be backed up before replacing app files.
+Important limitations:
+- Videos are temporary session items and must be selected again after the browser session ends.
+- Profile images and settings are stored locally in this browser. Back up settings before clearing browser data.
+- Google Images and clipboard access require an internet connection / supported browser permissions respectively.
+- This is a web app, not an Android APK.
