@@ -1,13 +1,10 @@
-# VaultPlay Web v2
-- 50 preset female performer profiles
-- Large profile cards and profile detail pages
-- Add profile image from phone; resized and stored locally
-- Google Images portrait-search link; image selection is manual
-- Paste image where browser clipboard image access is supported
-- Add videos/images/GIFs and assign to a profile
-- Change assignment later; profile page lists its assigned videos
-- Removing from VaultPlay does not delete the original phone file
-
-Privacy: media and profile images are stored locally in this browser. They are not uploaded to GitHub. Clearing browser data may erase them. Do not upload private media to the repository.
-
-Publish: replace the files in the root of your existing GitHub repository and commit. GitHub Pages will publish the changes automatically.
+# VaultPlay Web v3
+- 50 preset female performer profiles, with large cards and individual profile pages.
+- Choose profile picture from phone; Google Images portrait search; paste image where browser supports clipboard image reading.
+- Add media dialog includes a selectable list of all 50 profile names.
+- Assign videos/images/GIFs to a profile and change assignment later.
+- Profile page shows videos assigned to that profile.
+- Remove from VaultPlay does not delete original phone file.
+- Data is stored locally in browser IndexedDB/localStorage; clearing site data can erase the library. Media is not uploaded to GitHub.
+- Google Images opens search results; it does not automatically download images.
+Upload these six files to the root of your existing GitHub repository. Do not upload the ZIP itself.

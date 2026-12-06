@@ -1,1 +1,10 @@
-{"name":"VaultPlay","short_name":"VaultPlay","start_url":"./","scope":"./","display":"standalone","background_color":"#101014","theme_color":"#101014","icons":[]}
+{
+  "name": "VaultPlay",
+  "short_name": "VaultPlay",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101014",
+  "theme_color": "#101014",
+  "icons": []
+}
