@@ -1,85 +1,13 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#09090b">
-<title>VaultPlay — The Queen's Secret Vault</title>
-<link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="styles.css">
-</head>
-<body>
-<div id="lockScreen" class="lock-screen hidden">
-  <div class="lock-brand"><div class="queen-mark">♛</div><div class="eyebrow">VAULTPLAY</div><h1>THE QUEEN'S SECRET VAULT</h1></div>
-  <p class="muted">Enter your PIN to unlock</p>
-  <div class="pin-dots" id="pinDots">○ ○ ○ ○</div>
-  <div class="pin-pad" id="pinPad"></div>
-  <button class="text-button" id="forgotPin">Reset local PIN</button>
-</div>
-<div id="appShell">
-<header class="topbar">
-  <div class="brand"><div class="brand-mark">♛</div><div><div class="brand-name">VAULTPLAY</div><div class="brand-sub">THE QUEEN'S SECRET VAULT</div></div></div>
-  <button class="icon-button" id="lockNow" aria-label="Lock app">♙</button>
-</header>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101014"><title>VaultPlay</title><link rel="manifest" href="manifest.json"><link rel="stylesheet" href="styles.css"></head><body>
+<header><button id="home" class="brand"><b>V</b> VaultPlay <small>Your Media. Your Control.</small></button><button id="add" class="primary">＋ Add video / image</button></header>
 <main>
-<section id="home" class="page active">
-  <div class="hero">
-    <div class="hero-copy"><div class="eyebrow">YOUR PRIVATE COLLECTION</div><h1>Your Media.<br><em>Your Control.</em></h1><p>One elegant place for your videos, images and favourites — stored on this device.</p><button class="primary" data-go="add">＋ Add media</button></div>
-    <div class="hero-queen">♛</div>
-  </div>
-  <div class="stats"><div class="stat"><strong id="videoCount">0</strong><span>VIDEOS</span></div><div class="stat"><strong id="imageCount">0</strong><span>IMAGES</span></div><div class="stat"><strong id="profileCount">50</strong><span>PROFILES</span></div></div>
-  <div class="section-head"><div><div class="eyebrow">QUICK ACCESS</div><h2>Explore your vault</h2></div></div>
-  <div class="quick-grid">
-    <button class="quick-card" data-go="profiles"><span>♛</span><b>Profiles</b><small>Browse your people</small></button>
-    <button class="quick-card" data-go="media"><span>▣</span><b>My Media</b><small>Videos and images</small></button>
-    <button class="quick-card" data-go="favorites"><span>♡</span><b>Favorites</b><small>Your saved picks</small></button>
-    <button class="quick-card" data-go="settings"><span>⚙</span><b>Security</b><small>Protect your vault</small></button>
-  </div>
-  <div class="section-head"><div><div class="eyebrow">RECENTLY ADDED</div><h2>Latest in your vault</h2></div><button class="text-button" data-go="media">View all →</button></div>
-  <div id="recentGrid" class="media-grid empty-state">Your vault is waiting for its first addition.</div>
-</section>
-<section id="profiles" class="page">
-  <div class="page-heading"><div class="eyebrow">YOUR COLLECTION</div><h1>Profiles</h1><p>50 editable profile slots. Add a name and choose a portrait from your phone.</p></div>
-  <div class="toolbar"><input id="profileSearch" placeholder="Search profiles…" aria-label="Search profiles"><button class="secondary" id="addProfile">＋ New profile</button></div>
-  <div id="profileGrid" class="profile-grid"></div>
-</section>
-<section id="profileDetail" class="page">
-  <button class="back-button" data-go="profiles">← All profiles</button>
-  <div id="profileDetailContent"></div>
-</section>
-<section id="media" class="page">
-  <div class="page-heading"><div class="eyebrow">YOUR LIBRARY</div><h1>My Media</h1><p>Browse and manage files stored in this browser on this device.</p></div>
-  <div class="toolbar"><input id="mediaSearch" placeholder="Search media…" aria-label="Search media"><select id="mediaFilter"><option value="all">All media</option><option value="video">Videos</option><option value="image">Images</option><option value="favorite">Favorites</option></select></div>
-  <div id="mediaGrid" class="media-grid empty-state">No media yet. Add a file to get started.</div>
-</section>
-<section id="favorites" class="page">
-  <div class="page-heading"><div class="eyebrow">YOUR TOP PICKS</div><h1>Favorites</h1><p>Media you have marked with a heart.</p></div>
-  <div id="favoriteGrid" class="media-grid empty-state">No favorites yet.</div>
-</section>
-<section id="add" class="page">
-  <div class="page-heading"><div class="eyebrow">GROW YOUR COLLECTION</div><h1>Add Media</h1><p>Select videos or images from your phone. Files are saved locally in this browser.</p></div>
-  <label class="upload-zone" for="mediaPicker"><span class="upload-icon">＋</span><b>Choose media from device</b><small>Images and videos · Multiple files supported</small><input id="mediaPicker" type="file" accept="image/*,video/*" multiple></label>
-  <div class="form-card"><label for="assignProfile">Assign to profile (optional)</label><select id="assignProfile"><option value="">Unassigned</option></select><p class="hint">You can change the profile later from the media details.</p></div>
-  <div id="uploadStatus" class="hint"></div>
-</section>
-<section id="settings" class="page">
-  <div class="page-heading"><div class="eyebrow">PRIVATE BY DESIGN</div><h1>Settings & Security</h1><p>Manage access and your local VaultPlay data.</p></div>
-  <div class="settings-card"><div><b>App lock PIN</b><p>Set a 4-digit PIN for this browser on this device.</p></div><button class="secondary" id="setPin">Set / Change PIN</button></div>
-  <div class="settings-card"><div><b>Lock now</b><p>Return to the PIN screen.</p></div><button class="secondary" id="lockFromSettings">Lock</button></div>
-  <div class="settings-card"><div><b>Export backup</b><p>Download a JSON backup of profile names and media details. Media files themselves are not included.</p></div><button class="secondary" id="exportBackup">Export</button></div>
-  <div class="settings-card danger-card"><div><b>Clear local data</b><p>Remove all VaultPlay profiles and media records from this browser. This cannot be undone.</p></div><button class="danger" id="clearData">Clear data</button></div>
-  <p class="privacy-note">VaultPlay is a local-first web app. It does not upload your media to a VaultPlay server. Browser storage may be cleared by your device or browser; keep your original files and backups.</p>
-  <div class="version">VAULTPLAY · VERSION 1.0 · YOUR MEDIA. YOUR CONTROL.</div>
-</section>
-</main>
-<nav class="bottom-nav">
-  <button class="nav-item selected" data-go="home"><span>⌂</span>Home</button>
-  <button class="nav-item" data-go="profiles"><span>♛</span>Profiles</button>
-  <button class="nav-item" data-go="media"><span>▣</span>My Media</button>
-  <button class="nav-item" data-go="add"><span>＋</span>Add</button>
-  <button class="nav-item" data-go="settings"><span>⚙</span>Settings</button>
-</nav>
-</div>
-<div id="modal" class="modal hidden"><div class="modal-card"><button class="modal-close" id="modalClose">×</button><div id="modalContent"></div></div></div>
-<script src="app.js"></script>
-</body></html>
+<section id="homePage" class="page active"><p class="eyebrow">YOUR PRIVATE LIBRARY</p><h1>Welcome to VaultPlay</h1><p class="muted">Organize your local videos and images by profile.</p><div class="stats"><div><b id="vc">0</b><small>Videos</small></div><div><b id="ic">0</b><small>Images & GIFs</small></div><div><b id="pc">50</b><small>Profiles</small></div></div><h2>Quick access</h2><button class="tile" data-page="videosPage">▶ All videos</button><button class="tile" data-page="profilesPage">♙ Browse 50 profiles</button><button class="tile" data-page="imagesPage">▧ Images & GIFs</button><h2>Recently added</h2><div id="recent" class="media-grid empty">No media added yet.</div></section>
+<section id="videosPage" class="page"><h1>All videos</h1><p class="muted">Change a video's profile assignment from its card.</p><div id="videos" class="media-grid empty">No videos yet.</div></section>
+<section id="profilesPage" class="page"><h1>Female profiles</h1><p class="muted">Choose a card to open its profile.</p><input id="search" class="search" placeholder="Search profiles"><div id="profiles" class="profile-grid"></div></section>
+<section id="detailPage" class="page"><button id="back" class="link">← All profiles</button><div id="detail"></div></section>
+<section id="imagesPage" class="page"><h1>Images & GIFs</h1><div id="images" class="media-grid empty">No images yet.</div></section>
+<section id="settingsPage" class="page"><h1>Settings</h1><div class="panel"><b>Private local library</b><p class="muted">Files stay in this browser on this phone. They are not uploaded to GitHub. Clearing browser data may erase this library. Original files in your phone folders are not deleted when you remove an item here.</p></div></section>
+</main><nav><button data-page="homePage">⌂<small>Home</small></button><button data-page="videosPage">▶<small>Videos</small></button><button data-page="profilesPage">♙<small>Profiles</small></button><button data-page="imagesPage">▧<small>Images</small></button><button data-page="settingsPage">⚙<small>Settings</small></button></nav>
+<input id="mediaPicker" type="file" accept="video/*,image/*" multiple hidden><input id="picPicker" type="file" accept="image/*" hidden>
+<dialog id="addDialog"><div class="dh"><h2>Add media</h2><button id="closeAdd">×</button></div><label>Choose profile<select id="assign"></select></label><p class="muted">This list contains all 50 preset profiles. Choose one before selecting your video.</p><button id="chooseFiles" class="primary wide">Choose videos / images from phone</button></dialog>
+<dialog id="player"><div class="dh"><h2 id="playerTitle">Preview</h2><button id="closePlayer">×</button></div><div id="playerBody"></div></dialog><div id="toast"></div><script src="app.js"></script></body></html>
