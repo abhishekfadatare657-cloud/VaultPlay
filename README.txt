@@ -18,3 +18,5 @@ Important limitations:
 - Profile images and settings are stored locally in this browser. Back up settings before clearing browser data.
 - Google Images and clipboard access require an internet connection / supported browser permissions respectively.
 - This is a web app, not an Android APK.
+
+Version 9 update: Performer Image search now sends the exact Google Images query: performer name + ' xxx hot pic'. Service worker cache updated to force refreshed assets.
