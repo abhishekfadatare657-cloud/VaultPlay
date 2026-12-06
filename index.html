@@ -1,72 +1,11 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101014">
-  <meta name="description" content="VaultPlay — Your Media. Your Control.">
-  <title>VaultPlay</title>
-  <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <header class="topbar">
-    <div class="brand"><div class="brand-mark">V</div><div><h1>VaultPlay</h1><p>Your Media. Your Control.</p></div></div>
-    <button class="icon-btn" id="addMediaTop" aria-label="Add media">＋</button>
-  </header>
-
-  <main>
-    <section class="page active" id="homePage">
-      <div class="welcome"><p class="eyebrow">YOUR PRIVATE LIBRARY</p><h2>Welcome back.</h2><p class="muted">Your media stays on this device, inside this browser's app storage.</p></div>
-      <div class="stats">
-        <article class="stat"><strong id="videoCount">0</strong><span>Videos</span></article>
-        <article class="stat"><strong id="imageCount">0</strong><span>Images</span></article>
-        <article class="stat"><strong id="gifCount">0</strong><span>GIFs</span></article>
-      </div>
-      <div class="section-head"><h3>Your Library</h3><button class="text-btn" data-page="videosPage">View all</button></div>
-      <div class="quick-grid">
-        <button class="quick-card" data-page="videosPage"><span>▶</span><b>Videos</b><small>Browse your videos</small></button>
-        <button class="quick-card" data-page="imagesPage"><span>▧</span><b>Images & GIFs</b><small>Browse visual media</small></button>
-        <button class="quick-card" data-page="profilesPage"><span>♙</span><b>Profiles</b><small>Organize your library</small></button>
-      </div>
-      <div class="section-head"><h3>Recently added</h3></div>
-      <div id="recentMedia" class="media-grid empty-state">Your library is empty. Tap ＋ to add files.</div>
-    </section>
-
-    <section class="page" id="videosPage"><div class="page-title"><p class="eyebrow">COLLECTION</p><h2>Videos</h2></div><div id="videosList" class="media-grid empty-state">No videos added yet.</div></section>
-    <section class="page" id="imagesPage"><div class="page-title"><p class="eyebrow">COLLECTION</p><h2>Images & GIFs</h2></div><div id="imagesList" class="media-grid empty-state">No images added yet.</div></section>
-    <section class="page" id="profilesPage">
-      <div class="page-title"><p class="eyebrow">ORGANIZE</p><h2>Profiles</h2><p class="muted">Create profiles to group your media.</p></div>
-      <div class="profile-actions"><button class="primary-btn" id="newProfile">＋ Create profile</button></div>
-      <div id="profilesList" class="profile-list"></div>
-    </section>
-    <section class="page" id="settingsPage">
-      <div class="page-title"><p class="eyebrow">PREFERENCES</p><h2>Settings</h2></div>
-      <article class="settings-card"><b>Storage & privacy</b><p class="muted">Files you add are stored in this browser's local app database. They are not uploaded to a server.</p></article>
-      <article class="settings-card"><b>Backup</b><p class="muted">Backup and restore tools will be added in a later version. Clearing browser data may erase your library.</p></article>
-      <article class="settings-card"><b>About VaultPlay</b><p class="muted">A private, offline-first media organizer.</p></article>
-    </section>
-  </main>
-
-  <nav class="bottom-nav">
-    <button class="nav-item selected" data-page="homePage"><span>⌂</span>Home</button>
-    <button class="nav-item" data-page="videosPage"><span>▶</span>Videos</button>
-    <button class="nav-item" data-page="profilesPage"><span>♙</span>Profiles</button>
-    <button class="nav-item" data-page="imagesPage"><span>▧</span>Images</button>
-    <button class="nav-item" data-page="settingsPage"><span>⚙</span>Settings</button>
-  </nav>
-
-  <input id="mediaPicker" type="file" accept="video/*,image/*" multiple hidden>
-  <dialog id="profileDialog">
-    <form method="dialog" id="profileForm">
-      <div class="dialog-head"><h3>Create profile</h3><button class="icon-btn close-dialog" aria-label="Close">×</button></div>
-      <label>Profile name<input id="profileName" maxlength="40" placeholder="Enter a name" required></label>
-      <label>Category<select id="profileCategory"><option>Custom</option><option>Actress</option><option>Creator</option><option>Model</option><option>Other</option></select></label>
-      <button class="primary-btn full" type="submit">Save profile</button>
-    </form>
-  </dialog>
-  <dialog id="playerDialog"><div class="dialog-head"><h3 id="playerTitle">Media</h3><button class="icon-btn" id="closePlayer">×</button></div><div id="playerContent"></div></dialog>
-  <div id="toast" role="status"></div>
-  <script src="app.js"></script>
-</body>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101014"><title>VaultPlay</title><link rel="manifest" href="manifest.json"><link rel="stylesheet" href="styles.css"></head><body>
+<header><button class="brand" id="home"><span class="logo">V</span><span><b>VaultPlay</b><small>Your Media. Your Control.</small></span></button><button class="primary" id="add">＋ Add media</button></header><main>
+<section id="homePage" class="page active"><p class="eyebrow">YOUR PRIVATE LIBRARY</p><h1>Welcome back.</h1><p class="muted">Organize your local media by profile.</p><div class="stats"><div><b id="vc">0</b><small>Videos</small></div><div><b id="ic">0</b><small>Images</small></div><div><b id="pc">50</b><small>Profiles</small></div></div><h2>Quick access</h2><button class="tile" data-page="videosPage">▶ All videos</button><button class="tile" data-page="profilesPage">♙ Female profiles</button><h2>Recently added</h2><div id="recent" class="grid empty">No media added yet.</div></section>
+<section id="videosPage" class="page"><p class="eyebrow">YOUR COLLECTION</p><h1>All videos</h1><div id="videos" class="grid empty">No videos yet.</div></section>
+<section id="profilesPage" class="page"><p class="eyebrow">YOUR LIBRARY</p><h1>Female profiles</h1><input id="search" placeholder="Search profiles…"><div id="profiles" class="profiles"></div></section>
+<section id="detailPage" class="page"><button id="back" class="link">← All profiles</button><div id="detail"></div></section>
+<section id="imagesPage" class="page"><p class="eyebrow">YOUR COLLECTION</p><h1>Images & GIFs</h1><div id="images" class="grid empty">No images yet.</div></section>
+<section id="settingsPage" class="page"><p class="eyebrow">PREFERENCES</p><h1>Settings</h1><div class="panel"><b>Privacy and storage</b><p class="muted">Media stays in this browser's local storage. Nothing is uploaded to GitHub. Clearing browser data can erase your library.</p></div></section>
+</main><nav><button data-page="homePage">⌂<small>Home</small></button><button data-page="videosPage">▶<small>Videos</small></button><button data-page="profilesPage">♙<small>Profiles</small></button><button data-page="imagesPage">▧<small>Images</small></button><button data-page="settingsPage">⚙<small>Settings</small></button></nav>
+<input hidden id="files" type="file" accept="video/*,image/*" multiple><input hidden id="pic" type="file" accept="image/*">
+<dialog id="addDialog"><form method="dialog"><h2>Add media</h2><label>Assign to profile<select id="assign"></select></label><button class="primary" type="button" id="choose">Choose videos / images</button><button class="link" value="cancel">Cancel</button></form></dialog><dialog id="player"><button id="close" class="link">Close ×</button><h3 id="playerTitle"></h3><div id="playerBody"></div></dialog><div id="toast"></div><script src="app.js"></script></body></html>
