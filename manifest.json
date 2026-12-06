@@ -1,1 +1,1 @@
-{"name":"VAULTPLAY — The Queen’s Secret Vault","short_name":"VAULTPLAY","start_url":"./index.html","display":"standalone","orientation":"landscape","background_color":"#080809","theme_color":"#080809","description":"Private games and fictional adult fashion studio"}
+{"name":"VAULTPLAY — The Queen's Secret Vault","short_name":"VAULTPLAY","start_url":"./index.html","scope":"./","display":"standalone","orientation":"landscape-primary","background_color":"#080809","theme_color":"#080809","description":"A local-first private media and fashion studio."}
