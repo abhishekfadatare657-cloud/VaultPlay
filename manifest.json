@@ -1,10 +1,1 @@
-{
-  "name": "VaultPlay",
-  "short_name": "VaultPlay",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "background_color": "#101014",
-  "theme_color": "#101014",
-  "icons": []
-}
+{"name":"VAULTPLAY — The Queen's Secret Vault","short_name":"VaultPlay","start_url":"./index.html","display":"standalone","background_color":"#080809","theme_color":"#080809","description":"Your media. Your control."}
