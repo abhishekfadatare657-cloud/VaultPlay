@@ -44,3 +44,52 @@ IMPORTANT LIMITATIONS
 - Fashion avatar is a stylized 2D CSS prototype, not a full skeletal 3D model. Animation sequences change preset poses; they are not frame-by-frame 3D motion capture.
 - Only fictional adult fully clothed avatar styling is included. No real-person nude reconstruction.
 - Test on the target phone after deployment. Browser support and permissions vary.
+
+VAULTPLAY VERSION 4.0 — GAME UPDATE
+==================================
+Only the two games have been redesigned in this update. Existing profile, media,
+PIN lock, settings, backup, saved outfit and animation-studio code/data structures
+are retained. Do not delete your browser data when updating the hosted files.
+
+QUEEN'S GUESS
+- Uses the profile library already stored in this browser.
+- Shows only profiles that have a saved portrait image.
+- Shows four shuffled profile names, score, streak and correct/wrong feedback.
+- Each photo appears once per round. Add portrait images to profiles before play.
+
+QUEEN'S FASHION STUDIO
+- New compact landscape-first studio layout with Wardrobe, Body Parts, Poses,
+  Camera and quality controls.
+- Uses Three.js and GLTFLoader from jsDelivr CDN; internet is required to load
+  the 3D engine the first time.
+- Import a rigged adult character model in .GLB format. Individual skeleton
+  bones/joints can then be selected and rotated on X/Y/Z, with reset, mirror
+  (when matching left/right bone names exist), undo/redo, random pose, saved
+  poses, saved looks and screenshot export.
+- Landscape orientation lock is requested when supported by the Android browser.
+  If not supported, rotate the phone manually. Browser fullscreen/orientation
+  restrictions may vary by device.
+- The wardrobe includes ten dress-style reference thumbnails and additional
+  tops, bottoms, hair, makeup, shoes and accessory references. These thumbnails
+  are not fitted 3D garments. Actual live clothing changes require compatible
+  garment GLB assets rigged/fitted to the same character skeleton. The optional
+  clothing asset picker currently explains this requirement; it does not perform
+  automatic garment fitting.
+- No rigged character GLB is bundled. A still image cannot provide movable
+  joints. The user must supply a compatible rigged .GLB/.GLTF model. A model with
+  a skeleton is required; static models will not expose body-part controls.
+
+UPDATING
+- Extract the ZIP and upload the CONTENTS of VAULTPLAY_COMPLETE into the existing
+  GitHub repository root on main, replacing the old project files.
+- Keep the same browser profile/site storage. Do not use Clear App Data.
+- GitHub Pages must deploy from main / (root).
+- Test first with a portrait added to a profile and a rigged .GLB model.
+
+LIMITATIONS
+- This remains a browser/PWA-style project, not a native Android APK.
+- The 3D renderer requires an internet connection for the Three.js CDN modules.
+- Uploaded model files are not saved persistently by this version; reselect the
+  model after a page reload. Existing app backup does not embed the GLB file.
+- Fashion Studio 3D clothing references are thumbnails only until fitted 3D
+  clothing assets and a garment-fitting pipeline are added.
