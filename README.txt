@@ -20,3 +20,15 @@ Important limitations:
 - This is a web app, not an Android APK.
 
 Version 9 update: Performer Image search now sends the exact Google Images query: performer name + ' xxx hot pic'. Service worker cache updated to force refreshed assets.
+
+
+VERSION 10 FIX:
+- Search Image uses the selected performer's name plus ' glamour portrait' for a non-explicit Google Images search.
+- Service worker cache key changed to vaultplay-static-v10 so previously cached app assets are discarded on activation.
+- Existing profile, paste, video, and settings code is otherwise unchanged.
+
+
+VERSION 11 UPDATE:
+- Every profile's Search Image button now opens Google Images with the exact query: performer name + ' intimate portrait'.
+- Service worker cache key changed to vaultplay-static-v11 to refresh previously cached assets.
+- Other app features are preserved from version 10.
