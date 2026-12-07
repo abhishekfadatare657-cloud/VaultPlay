@@ -79,3 +79,6 @@ body{font-family:var(--custom-font);background-color:var(--bg);color:var(--white
 @media(max-width:480px){.royal-image-buttons{display:grid;grid-template-columns:1fr}.royal-image-buttons .btn{width:100%}.queen-history-photo{width:52px;height:62px;flex-basis:52px}}
 
 .royal-paste-target{min-height:44px;padding:12px;border:1px dashed var(--line);border-radius:9px;color:var(--muted);font-size:12px;background:rgba(255,255,255,.025);outline:none}.royal-paste-target:focus{border-color:var(--gold);box-shadow:0 0 0 2px #c5a15a33}
+
+/* v19: improve touch targets for the full performer list and manual clipboard paste */
+.queen-picker-label select{min-height:48px;font-size:14px}.royal-paste-target{min-height:68px;line-height:1.5;user-select:text;-webkit-user-select:text;touch-action:manipulation}.royal-paste-target:empty:before{content:"Tap here, then long-press and choose Paste";color:var(--muted)}

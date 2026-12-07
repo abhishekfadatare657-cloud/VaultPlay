@@ -1,5 +1,5 @@
 VAULTPLAY — THE QUEEN'S SECRET VAULT
-Version 18.0 — Royal Queen Award
+Version 19.0 — Royal Queen Award
 
 Upload the contents of this folder to the root of the existing GitHub repository main branch, replacing previous files, then wait for GitHub Pages deployment.
 
@@ -10,7 +10,7 @@ The Settings page retains the existing Royal Splash picture picker, intensity an
 Existing profiles, video IndexedDB, PIN, battery lock, customization settings, games, and other data keys are retained. Local browser storage can still be erased by clearing site data or using Clear App Data.
 
 
-Version 18.0: Added a performer selector below Animation speed. Selecting a performer transfers the single Queen title and automatically uses her saved profile photo for the Royal Splash animation. A photo must already be saved on that performer profile.
+Version 19.0: Added a performer selector below Animation speed. Selecting a performer transfers the single Queen title and automatically uses her saved profile photo for the Royal Splash animation. A photo must already be saved on that performer profile.
 
 
 Version 18 additions: Google Images search field/button, clipboard image paste into the selected performer profile and Royal Splash preview, plus a persistent Queen award history (portrait, name, date and time) on Home and Settings.
