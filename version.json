@@ -1,0 +1,15 @@
+{
+  "version": 25,
+  "name": "VAULTPLAY",
+  "build": "25.0",
+  "updated": "2026-12-07",
+  "files": [
+    "index.html",
+    "styles.css",
+    "app.js",
+    "sw.js",
+    "manifest.json",
+    "assets/royal-crown.svg",
+    "assets/queen-winner-badge.svg"
+  ]
+}
