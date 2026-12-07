@@ -1,16 +1,18 @@
 VAULTPLAY — THE QUEEN'S SECRET VAULT
-Version 22.0 — Royal Queen Award section
+Version 23.0 — Royal Queen startup and cache repair
 
-Publish by uploading every file and folder inside this ZIP directly to the root of the existing GitHub repository's main branch, replacing matching files. Wait for GitHub Pages to finish deploying, then refresh the app.
+Publish by uploading every file and folder inside this ZIP directly to the root of the existing GitHub repository's main branch, replacing matching files. Wait for GitHub Pages to finish deploying, then open the live app and refresh it.
 
-Version 22 changes:
-- Added a dedicated Royal Queen section and navigation item.
-- Added “Make Here Royal Queen” to every profile card and profile details. Selecting a new Queen transfers the single crown from the previous winner.
-- The Royal Queen section automatically displays the current winner's saved profile photo and assigned videos.
-- The Play button opens the app's existing video player for the Queen's assigned video. Assign videos through Profile Details or the Media Library.
-- Current Queen crown badge remains visible on her profile card. Winner history remains on Home and in the new Royal Queen section.
-- Removed the previous Royal Splash controls and history panel from Settings, plus the old splash overlay from the page.
-- Preserved existing profile IDs, localStorage data key, PIN, battery lock, profile photos, media IndexedDB, video assignments, Queen winner ID/history, customization settings and Queen's Guess game.
-- Updated service-worker cache to v22.
+Version 23 fixes:
+- Fixed a JavaScript startup crash caused by old Settings code accessing Royal Queen controls that had already been removed from the page.
+- Removed unused Royal Splash JavaScript and obsolete Splash CSS that referenced deleted controls.
+- Kept the independent Royal Queen page and navigation.
+- Kept the Make Here Royal Queen action on profile cards and profile details.
+- Kept the single-winner crown transfer, profile crown badge, winner history, saved winner ID, current Queen portrait and assigned-video playback.
+- Updated HTML asset URLs and service-worker cache to v23 to avoid continuing to load old v19/v22 files.
+- Removed duplicate service-worker registration and use a network-first update strategy for app documents and assets.
+- Preserved the existing local storage key, profiles, profile images, IndexedDB video store, PIN, battery lock, settings and Queen's Guess game.
 
 The Queen award is saved locally in the existing vault data record on the same browser/device. Existing videos remain stored locally in IndexedDB. No media is uploaded to a server.
+
+Testing note: this archive is statically validated and browser-tested in a local Chromium session. GitHub Pages deployment and testing on your Android phone still require publishing this ZIP to the repository.

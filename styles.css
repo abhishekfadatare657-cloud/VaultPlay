@@ -46,8 +46,6 @@ body{font-family:var(--custom-font);background-color:var(--bg);color:var(--white
 @media(max-width:720px){.customization-panel .custom-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-grid{grid-template-columns:repeat(var(--profile-columns,2),minmax(0,1fr))}}
 @media(max-width:380px){.customization-panel .custom-controls{grid-template-columns:1fr}}
 
-/* VAULTPLAY v15 — additive Settings-only Royal Splash Animation */
-.royal-splash-panel{grid-column:1/-1;border-color:#8d6b3e;background:linear-gradient(145deg,#1c1418,#100e10)}.splash-settings-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}.splash-settings-grid .control-label{display:grid;gap:7px;font-size:11px;color:var(--gold2)}.splash-settings-grid .field{width:100%;min-width:0}.splash-preview-row{display:flex;align-items:center;gap:14px;margin-top:14px;min-height:66px}.splash-preview{width:86px;height:66px;object-fit:cover;border:1px solid #8d6b3e;border-radius:8px}.royal-splash-overlay{position:fixed;inset:0;z-index:1000;background:#050405;overflow:hidden}.royal-splash-overlay.hidden{display:none}.royal-splash-overlay canvas{display:block;width:100%;height:100%;touch-action:none}.splash-overlay-tools{position:absolute;right:14px;top:max(14px,env(safe-area-inset-top));display:flex;gap:8px;z-index:2}.splash-overlay-tools .btn{box-shadow:0 4px 20px #0009}@media(max-width:700px){.splash-settings-grid{grid-template-columns:1fr 1fr}.splash-settings-grid .control-label:first-child{grid-column:1/-1}}@media(max-width:380px){.splash-settings-grid{grid-template-columns:1fr}}
 
 /* VAULTPLAY Royal Queen Award — additive styles */
 .profile-queen-tag{display:inline-flex;align-items:center;gap:5px;margin:8px 0 2px;padding:5px 9px;border:1px solid #c5a15a;border-radius:20px;background:linear-gradient(135deg,#4a1724,#1b1115);color:#f0d28b;font-size:10px;font-weight:800;letter-spacing:.08em;box-shadow:0 0 14px #c5a15a22}
@@ -61,12 +59,8 @@ body{font-family:var(--custom-font);background-color:var(--bg);color:var(--white
 .profile-queen-tag:before{content:'';display:inline-block;width:14px;height:11px;background:url('./assets/royal-crown.svg') center/contain no-repeat}
 
 /* v17 — Queen picker, positioned immediately below animation speed */
-.queen-picker-label{display:grid;gap:7px;margin-top:14px;font-size:12px;color:var(--gold2)}.queen-picker-label .field{width:100%;min-width:0}
 
 /* v18: Royal image actions and winner archive; additive styles only */
-.royal-image-tools{display:grid;gap:10px;margin-top:16px;padding:14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.025)}
-.royal-image-tools .control-label{display:grid;gap:7px;color:var(--gold2);font-size:12px}
-.royal-image-buttons{display:flex;flex-wrap:wrap;gap:9px}
 .queen-history-panel{margin-top:18px}
 .queen-history-list{display:grid;gap:10px}
 .queen-history-item{display:flex;align-items:center;gap:13px;padding:11px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.025)}
@@ -76,17 +70,9 @@ body{font-family:var(--custom-font);background-color:var(--bg);color:var(--white
 .queen-history-info b{color:var(--text);font-size:14px}
 .queen-history-info time{color:var(--muted);font-size:12px}
 .queen-history-label{color:var(--gold);font-size:10px;letter-spacing:.12em}
-@media(max-width:480px){.royal-image-buttons{display:grid;grid-template-columns:1fr}.royal-image-buttons .btn{width:100%}.queen-history-photo{width:52px;height:62px;flex-basis:52px}}
+@media(max-width:480px){.queen-history-photo{width:52px;height:62px;flex-basis:52px}}
 
-.royal-paste-target{min-height:44px;padding:12px;border:1px dashed var(--line);border-radius:9px;color:var(--muted);font-size:12px;background:rgba(255,255,255,.025);outline:none}.royal-paste-target:focus{border-color:var(--gold);box-shadow:0 0 0 2px #c5a15a33}
 
-/* v19 mobile visibility and full-screen animation safeguards */
-.queen-picker-label,.royal-image-tools,.splash-preview-row,.royal-duration-note{display:grid!important;visibility:visible!important;opacity:1!important}
-.royal-duration-note{margin:12px 0 0;color:var(--gold2)}
-.royal-splash-overlay{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;z-index:99999!important}
-.royal-splash-overlay.hidden{display:none!important}
-.royal-splash-overlay canvas{width:100%!important;height:100%!important;display:block!important}
-@media(max-width:700px){.queen-picker-label,.royal-image-tools{margin-top:14px}.royal-image-buttons{grid-template-columns:1fr}.royal-image-buttons .btn{width:100%}}
 
 /* Queen's Guess: larger uncropped portrait and clear manual/automatic progression */
 .guess-photo{width:100%;max-width:100%;height:auto;max-height:72vh;min-height:280px;object-fit:contain;object-position:center;background:#080809;margin:14px auto;border-radius:12px}
