@@ -1,16 +1,16 @@
 VAULTPLAY — THE QUEEN'S SECRET VAULT
-Version 19.0 — Royal Queen Award
+Version 22.0 — Royal Queen Award section
 
-Upload the contents of this folder to the root of the existing GitHub repository main branch, replacing previous files, then wait for GitHub Pages deployment.
+Publish by uploading every file and folder inside this ZIP directly to the root of the existing GitHub repository's main branch, replacing matching files. Wait for GitHub Pages to finish deploying, then refresh the app.
 
-Version 16 adds a single-winner Queen of VAULTPLAY award. The winner profile ID is stored in the existing vault data record in localStorage, so the title and badge remain after refresh and app/browser reopen on the same browser/device. Awarding another profile replaces the previous winner. The award status is included in app backups and is removed when Clear App Data is used.
+Version 22 changes:
+- Added a dedicated Royal Queen section and navigation item.
+- Added “Make Here Royal Queen” to every profile card and profile details. Selecting a new Queen transfers the single crown from the previous winner.
+- The Royal Queen section automatically displays the current winner's saved profile photo and assigned videos.
+- The Play button opens the app's existing video player for the Queen's assigned video. Assign videos through Profile Details or the Media Library.
+- Current Queen crown badge remains visible on her profile card. Winner history remains on Home and in the new Royal Queen section.
+- Removed the previous Royal Splash controls and history panel from Settings, plus the old splash overlay from the page.
+- Preserved existing profile IDs, localStorage data key, PIN, battery lock, profile photos, media IndexedDB, video assignments, Queen winner ID/history, customization settings and Queen's Guess game.
+- Updated service-worker cache to v22.
 
-The Settings page retains the existing Royal Splash picture picker, intensity and speed controls. The full-screen canvas animation now uses a larger glossy white liquid-paint impact with thick elastic-looking ribbons and rounded droplets. Awarding a profile plays the saved splash animation when a picture has been selected.
-
-Existing profiles, video IndexedDB, PIN, battery lock, customization settings, games, and other data keys are retained. Local browser storage can still be erased by clearing site data or using Clear App Data.
-
-
-Version 19.0: Added a performer selector below Animation speed. Selecting a performer transfers the single Queen title and automatically uses her saved profile photo for the Royal Splash animation. A photo must already be saved on that performer profile.
-
-
-Version 19 additions: Google Images search field/button, clipboard image paste into the selected performer profile and Royal Splash preview, plus a persistent Queen award history (portrait, name, date and time) on Home and Settings.
+The Queen award is saved locally in the existing vault data record on the same browser/device. Existing videos remain stored locally in IndexedDB. No media is uploaded to a server.
