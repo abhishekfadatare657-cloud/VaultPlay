@@ -59,3 +59,23 @@ body{font-family:var(--custom-font);background-color:var(--bg);color:var(--white
 
 .queen-status:before{content:'';display:inline-block;width:20px;height:16px;margin-right:7px;vertical-align:middle;background:url('./assets/royal-crown.svg') center/contain no-repeat}
 .profile-queen-tag:before{content:'';display:inline-block;width:14px;height:11px;background:url('./assets/royal-crown.svg') center/contain no-repeat}
+
+/* v17 — Queen picker, positioned immediately below animation speed */
+.queen-picker-label{display:grid;gap:7px;margin-top:14px;font-size:12px;color:var(--gold2)}.queen-picker-label .field{width:100%;min-width:0}
+
+/* v18: Royal image actions and winner archive; additive styles only */
+.royal-image-tools{display:grid;gap:10px;margin-top:16px;padding:14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.025)}
+.royal-image-tools .control-label{display:grid;gap:7px;color:var(--gold2);font-size:12px}
+.royal-image-buttons{display:flex;flex-wrap:wrap;gap:9px}
+.queen-history-panel{margin-top:18px}
+.queen-history-list{display:grid;gap:10px}
+.queen-history-item{display:flex;align-items:center;gap:13px;padding:11px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.025)}
+.queen-history-photo{width:58px;height:68px;flex:0 0 58px;display:grid;place-items:center;overflow:hidden;border-radius:9px;background:#21181c;color:var(--gold);font-weight:700}
+.queen-history-photo img{width:100%;height:100%;object-fit:cover}
+.queen-history-info{display:grid;gap:4px;min-width:0}
+.queen-history-info b{color:var(--text);font-size:14px}
+.queen-history-info time{color:var(--muted);font-size:12px}
+.queen-history-label{color:var(--gold);font-size:10px;letter-spacing:.12em}
+@media(max-width:480px){.royal-image-buttons{display:grid;grid-template-columns:1fr}.royal-image-buttons .btn{width:100%}.queen-history-photo{width:52px;height:62px;flex-basis:52px}}
+
+.royal-paste-target{min-height:44px;padding:12px;border:1px dashed var(--line);border-radius:9px;color:var(--muted);font-size:12px;background:rgba(255,255,255,.025);outline:none}.royal-paste-target:focus{border-color:var(--gold);box-shadow:0 0 0 2px #c5a15a33}
