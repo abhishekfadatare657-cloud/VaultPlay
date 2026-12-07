@@ -1,6 +1,6 @@
-/* VAULTPLAY v25 service worker. App data remains in browser storage and is never cleared here. */
-const CACHE='vaultplay-static-v25';
-const FILES=['./','./index.html','./styles.css?v=25','./app.js?v=25','./manifest.json?v=25','./version.json','./assets/royal-crown.svg','./assets/queen-winner-badge.svg'];
+/* VAULTPLAY v27 service worker. App data remains in browser storage and is never cleared here. */
+const CACHE='vaultplay-static-v27';
+const FILES=['./','./index.html','./styles.css?v=27','./app.js?v=27','./manifest.json?v=27','./version.json','./assets/royal-crown.svg','./assets/queen-winner-badge.svg'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(FILES);})()));
 self.addEventListener('message',event=>{if(event.data&&event.data.type==='SKIP_WAITING')self.skipWaiting()});
 self.addEventListener('activate',event=>event.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(key=>key.startsWith('vaultplay-static-')&&key!==CACHE).map(key=>caches.delete(key)));await self.clients.claim()})()));

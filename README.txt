@@ -39,7 +39,7 @@ When preparing a later release, update the app version constant in app.js, versi
 Note: Updates depend on network access, successful GitHub Pages deployment and browser service-worker support. No browser-based updater can guarantee installation on every device or browser.
 
 
-VAULTPLAY v25 change-only update:
+VAULTPLAY v26 change-only update:
 - Royal Splash animation section/settings are absent in the v24 source baseline; no unrelated Queen features were removed.
 - Performer Image search query now uses the performer name plus 'xxx portrait' and opens Google Images.
 - Other app files and local-storage/database keys are preserved.

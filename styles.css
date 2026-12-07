@@ -97,3 +97,14 @@ body{font-family:var(--custom-font);background-color:var(--bg);color:var(--white
 
 /* Manual app updater */
 .app-update-panel{margin:18px 0;padding:clamp(16px,3vw,26px)}.update-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:14px 0 10px}.update-actions .btn:disabled{opacity:.65;cursor:wait}.app-update-panel>small{display:block;margin-top:8px}
+
+
+/* v27 — Dedicated Queen's Guess game screen and large, fully visible portraits */
+.queen-guess-screen{width:100%;max-width:1100px;margin:0 auto;padding:clamp(12px,2.5vw,28px)}
+.queen-guess-screen .quiz-area{width:100%;padding:0}
+.queen-guess-screen .guess-photo{display:block;width:100%;height:min(82vh,900px);min-height:420px;max-height:900px;object-fit:contain;object-position:center;background:#050506;border:1px solid #8a6570;border-radius:14px;margin:16px auto 24px}
+.queen-guess-screen .guess-stats{font-size:12px;margin-bottom:14px}
+.queen-guess-screen .quiz-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.queen-guess-screen .quiz-options .quiz-option{min-height:62px;font-size:16px}
+#page-queen-guess .page-heading>div{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%}
+@media(max-width:600px){.queen-guess-screen{padding:12px}.queen-guess-screen .guess-photo{height:76vh;min-height:360px;max-height:820px;object-fit:contain}.queen-guess-screen .quiz-options{grid-template-columns:1fr}.queen-guess-screen .quiz-options .quiz-option{min-height:58px}#page-queen-guess .page-heading>div{align-items:flex-start;flex-direction:column}}

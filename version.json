@@ -1,7 +1,7 @@
 {
-  "version": 25,
+  "version": 27,
   "name": "VAULTPLAY",
-  "build": "25.0",
+  "build": "27.0",
   "updated": "2026-12-07",
   "files": [
     "index.html",
