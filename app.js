@@ -52,110 +52,65 @@ async function storeSplashPicture(blob){const db=await openSplashDB();return new
 async function loadSplashPicture(){try{const db=await openSplashDB();return await new Promise((resolve,reject)=>{const tx=db.transaction('picture','readonly'),r=tx.objectStore('picture').get('selected');r.onsuccess=()=>resolve(r.result||null);r.onerror=()=>reject(r.error)})}catch{return null}}
 async function deleteSplashPicture(){try{const db=await openSplashDB();await new Promise((resolve,reject)=>{const tx=db.transaction('picture','readwrite');tx.objectStore('picture').delete('selected');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}catch{}}
 function showSplashPicture(blob){if(splashObjectUrl)URL.revokeObjectURL(splashObjectUrl);splashObjectUrl=URL.createObjectURL(blob);const img=$('#splashPreview');img.src=splashObjectUrl;img.classList.remove('hidden');$('#splashImageStatus').textContent='Picture saved on this device.';$('#playRoyalSplash').disabled=false}
-function refreshRoyalQueenPicker(){
- const sel=$('#royalQueenPicker');if(!sel)return;
- const current=data.royalQueenId||'';
- // Build from the canonical preset array first so all 50 names are always present.
- const byId=new Map(profileList().map(p=>[p.id,p]));
- sel.innerHTML='<option value="">Choose a performer… (50 available)</option>';
- const group=document.createElement('optgroup');group.label='All 50 performers';
- presets.forEach(base=>{const p=byId.get(base.id)||base;const o=document.createElement('option');o.value=base.id;o.textContent=p.name||base.name;group.appendChild(o)});
- sel.appendChild(group);sel.value=current;
-}
+function refreshRoyalQueenPicker(){const sel=$('#royalQueenPicker');if(!sel)return;const current=data.royalQueenId||'';sel.innerHTML='<option value="">Choose a performer…</option>';profileList().filter(p=>!p.custom).forEach(p=>{const o=document.createElement('option');o.value=p.id;o.textContent=p.name;sel.appendChild(o)});sel.value=current}
 function renderQueenHistory(){const targets=[$('#queenHistoryHome'),$('#queenHistorySettings')].filter(Boolean);const rows=[...(data.royalQueenHistory||[])].sort((a,b)=>b.awardedAt-a.awardedAt);targets.forEach(target=>{target.innerHTML='';if(!rows.length){target.innerHTML='<p class="muted">No Queen awards recorded yet. Award the first Queen from the performer list.</p>';return}rows.forEach((entry,index)=>{const row=document.createElement('article');row.className='queen-history-item';const photo=document.createElement('div');photo.className='queen-history-photo';const historicalImage=entry.image||profileList().find(p=>p.id===entry.profileId)?.image;if(historicalImage){const img=document.createElement('img');img.src=historicalImage;img.alt=entry.name+' winner portrait';photo.appendChild(img)}else{photo.textContent=(entry.name||'Q').split(' ').map(x=>x[0]).slice(0,2).join('')}const info=document.createElement('div');info.className='queen-history-info';const name=document.createElement('b');name.textContent=entry.name||'Unknown Queen';const date=document.createElement('time');date.dateTime=new Date(entry.awardedAt).toISOString();date.textContent=new Date(entry.awardedAt).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'});const label=document.createElement('span');label.className='queen-history-label';label.textContent=index===0&&entry.profileId===data.royalQueenId?'♛ CURRENT QUEEN':'♛ PAST QUEEN';info.append(name,date,label);row.append(photo,info);target.appendChild(row)})})}
 function setRoyalSplashFromProfile(p){if(!p||!p.image){if(splashObjectUrl){URL.revokeObjectURL(splashObjectUrl);splashObjectUrl=null}$('#splashPreview').removeAttribute('src');$('#splashPreview').classList.add('hidden');$('#splashImageStatus').textContent=p?'No saved profile photo for '+p.name+'. Add a photo in Profiles to use it here.':'No picture selected yet.';$('#playRoyalSplash').disabled=true;splashPicture=null;deleteSplashPicture();return false}if(splashObjectUrl){URL.revokeObjectURL(splashObjectUrl);splashObjectUrl=null}splashPicture=null;$('#splashPreview').src=p.image;$('#splashPreview').classList.remove('hidden');$('#splashImageStatus').textContent='Using '+p.name+' profile photo automatically.';$('#playRoyalSplash').disabled=false;deleteSplashPicture();return true}
 function awardRoyalQueen(id,play){const chosen=profileList().find(p=>p.id===id);if(!chosen)return;const previous=data.royalQueenId;data.royalQueenId=id;try{if(previous!==id){data.royalQueenHistory=data.royalQueenHistory||[];data.royalQueenHistory.push({profileId:id,name:chosen.name,image:chosen.image||'',awardedAt:Date.now()});}save();refreshRoyalQueenPicker();renderProfiles();renderQueenHistory();$('#queenCurrentStatus').textContent='♛ Current Queen: '+chosen.name+' — saved on this device.';setRoyalSplashFromProfile(chosen);if(typeof currentDetailProfileId!=='undefined'&&currentDetailProfileId===id)openProfileDetail(id);toast(previous&&previous!==id?'The crown has transferred. '+chosen.name+' is the new Queen.':chosen.name+' is now the Queen of VAULTPLAY.');if(play&&chosen.image)openRoyalSplash();else if(play&&!chosen.image)toast('Queen title saved. Add her profile photo to enable the animation.')}catch(err){data.royalQueenId=previous;toast('Could not save the Queen award on this device.')}}
 function applyRoyalPastedBlob(blob,targetId){if(!blob||!blob.type?.startsWith('image/'))return false;storeSplashPicture(blob).then(()=>{splashPicture=blob;showSplashPicture(blob);setProfileImage(targetId,blob);$('#royalPasteStatus').textContent='Copied image saved as the selected performer photo and used for animation.';toast('Pasted image applied to the selected performer.');}).catch(()=>toast('Could not save pasted image. Browser storage may be full.'));return true}
-async function pasteRoyalImage(){
- const status=$('#royalPasteStatus');const targetId=$('#royalQueenPicker').value||data.royalQueenId;
- if(!targetId){status.textContent='Choose one of the 50 performers first.';toast('Choose a performer first.');return}
- const chosen=profileList().find(p=>p.id===targetId);if(!chosen)return;
- status.textContent='Trying to read an image from the clipboard…';
- const apply=async blob=>{if(!blob||!blob.type||!blob.type.startsWith('image/'))return false;await storeSplashPicture(blob);splashPicture=blob;showSplashPicture(blob);setProfileImage(targetId,blob);status.textContent='Image pasted and assigned to '+chosen.name+'. It is ready for the animation.';toast('Image pasted successfully.');return true};
- try{
-  if(navigator.clipboard&&navigator.clipboard.read){
-   const items=await navigator.clipboard.read();
-   for(const item of items){
-    const type=(item.types||[]).find(t=>t.startsWith('image/'));
-    if(type&&await apply(await item.getType(type)))return;
-    if(item.types?.includes('text/html')){
-     const html=await(await item.getType('text/html')).text();const doc=new DOMParser().parseFromString(html,'text/html');
-     const src=doc.querySelector('img')?.getAttribute('src');
-     if(src&&src.startsWith('data:image/')){const blob=await(await fetch(src)).blob();if(await apply(blob))return}
-     if(src&&/^https?:\/\//i.test(src)){try{const response=await fetch(src,{mode:'cors',credentials:'omit'});if(response.ok&&await apply(await response.blob()))return}catch(_){}}
-    }
-   }
-  }
- }catch(err){console.info('Clipboard read permission unavailable; waiting for manual paste.',err)}
- try{
-  if(navigator.clipboard?.readText){const text=await navigator.clipboard.readText();const url=text.match(/^https?:\/\/[^\s<>"']+$/i)?.[0];if(url){try{const response=await fetch(url,{mode:'cors',credentials:'omit'});if(response.ok&&await apply(await response.blob()))return}catch(_){status.textContent='The copied link blocks direct image access. Download the image, then use Select picture.'}}}
- }catch(_){/* Android often requires a user-initiated manual paste */}
- status.textContent='Clipboard permission is restricted by Samsung Internet. Tap the box below, long-press it, choose Paste, and the image will be applied automatically.';
- const target=$('#royalPasteTarget');target.focus();try{const range=document.createRange();range.selectNodeContents(target);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range)}catch(_){}
- toast('Tap the highlighted box, then long-press and choose Paste.');
-}
-function handleRoyalPaste(e){
- const targetId=$('#royalQueenPicker').value||data.royalQueenId;if(!targetId)return;
- const items=[...(e.clipboardData?.items||[])];const file=[...(e.clipboardData?.files||[])].find(f=>f.type?.startsWith('image/'))||items.find(x=>x.type?.startsWith('image/'))?.getAsFile();
- if(file){e.preventDefault();applyRoyalPastedBlob(file,targetId);return}
- const html=e.clipboardData?.getData('text/html')||'';const src=html?new DOMParser().parseFromString(html,'text/html').querySelector('img')?.getAttribute('src'):null;
- if(src?.startsWith('data:image/')){e.preventDefault();fetch(src).then(r=>r.blob()).then(blob=>applyRoyalPastedBlob(blob,targetId));return}
- const text=e.clipboardData?.getData('text/plain')?.trim();if(text){const url=text.match(/^https?:\/\/[^\s<>"']+$/i)?.[0];if(url){$('#royalPasteStatus').textContent='A web link was pasted, not the image itself. Download that image and use Select picture for reliable playback.'}}
-}
-function initRoyalSplash(){
- const picker=$('#splashImagePicker'),queenPicker=$('#royalQueenPicker');refreshRoyalQueenPicker();
- queenPicker.addEventListener('change',()=>{if(!queenPicker.value)return;awardRoyalQueen(queenPicker.value,false)});
- $('#royalGoogleSearch').addEventListener('click',()=>{const q=$('#royalGoogleQuery').value.trim();const url='https://www.google.com/search?tbm=isch&q='+encodeURIComponent(q);window.location.assign(url)});
- $('#royalGoogleQuery').addEventListener('keydown',e=>{if(e.key==='Enter')$('#royalGoogleSearch').click()});
- $('#pasteRoyalImage').addEventListener('click',pasteRoyalImage);
- $('#royalPasteTarget').addEventListener('paste',handleRoyalPaste);
- picker.addEventListener('change',async e=>{const file=e.target.files&&e.target.files[0];if(!file)return;if(!file.type.startsWith('image/')){toast('Please choose an image.');return}try{await storeSplashPicture(file);splashPicture=file;showSplashPicture(file);const id=queenPicker.value||data.royalQueenId;if(id)setProfileImage(id,file);toast('Picture saved and ready for the animation.')}catch(err){console.error(err);toast('Could not save picture. Browser storage may be unavailable.')}});
- $('#clearRoyalSplash').addEventListener('click',async()=>{await deleteSplashPicture();if(splashObjectUrl)URL.revokeObjectURL(splashObjectUrl);splashObjectUrl=null;$('#splashPreview').removeAttribute('src');$('#splashPreview').classList.add('hidden');$('#splashImageStatus').textContent='No picture selected yet.';$('#playRoyalSplash').disabled=true;picker.value='';splashPicture=null;toast('Selected picture removed. Other vault data is unchanged.')});
- $('#playRoyalSplash').addEventListener('click',openRoyalSplash);$('#replayRoyalSplash').addEventListener('click',openRoyalSplash);$('#closeRoyalSplash').addEventListener('click',closeRoyalSplash);$('#royalSplashOverlay').addEventListener('click',e=>{if(e.target.id==='royalSplashOverlay')closeRoyalSplash()});
- loadSplashPicture().then(blob=>{const queen=profileList().find(p=>p.id===data.royalQueenId);if(queen&&queen.image){setRoyalSplashFromProfile(queen);return}if(blob){splashPicture=blob;showSplashPicture(blob)}});
-}
+async function pasteRoyalImage(){const status=$('#royalPasteStatus');const targetId=$('#royalQueenPicker').value||data.royalQueenId;if(!targetId){status.textContent='Choose a performer first so the pasted picture can be assigned.';toast('Choose a performer first.');return}const chosen=profileList().find(p=>p.id===targetId);if(!chosen)return;status.textContent='Checking clipboard…';try{if(navigator.clipboard&&navigator.clipboard.read){const items=await navigator.clipboard.read();for(const item of items){const type=item.types.find(t=>t.startsWith('image/'));if(type){const blob=await item.getType(type);await storeSplashPicture(blob);splashPicture=blob;showSplashPicture(blob);setProfileImage(targetId,blob);status.textContent='Copied image saved as '+chosen.name+' profile photo and selected for animation.';toast('Clipboard image applied to '+chosen.name+'.');return}if(item.types.includes('text/html')){const html=await(await item.getType('text/html')).text();const doc=new DOMParser().parseFromString(html,'text/html');const src=doc.querySelector('img')?.src;if(src&&/^https:\/\//i.test(src)){const response=await fetch(src,{mode:'cors'});if(!response.ok)throw new Error('Image fetch blocked');const blob=await response.blob();if(blob.type.startsWith('image/')){await storeSplashPicture(blob);splashPicture=blob;showSplashPicture(blob);setProfileImage(targetId,blob);status.textContent='Copied image applied to '+chosen.name+'.';toast('Clipboard image applied.');return}}}}}if(navigator.clipboard?.readText){const text=await navigator.clipboard.readText();const match=text.match(/https:\/\/[^\s<>"']+/i);if(match){const response=await fetch(match[0],{mode:'cors'});if(!response.ok)throw new Error('Image link blocked');const blob=await response.blob();if(blob.type.startsWith('image/')){await storeSplashPicture(blob);splashPicture=blob;showSplashPicture(blob);setProfileImage(targetId,blob);status.textContent='Copied image link applied to '+chosen.name+'.';toast('Clipboard image applied.');return}}}status.textContent='No direct image data found. Tap the paste area below, then long-press and choose Paste.';$('#royalPasteTarget').focus();toast('No direct image data found. Use Paste in the area below.')}catch(err){console.warn('Royal image clipboard:',err);status.textContent='Direct clipboard access was blocked. Tap the paste area below, then long-press and choose Paste.';$('#royalPasteTarget').focus();toast('Use Paste in the highlighted area if Android blocks direct access.')}}
+function initRoyalSplash(){const picker=$('#splashImagePicker'),queenPicker=$('#royalQueenPicker');refreshRoyalQueenPicker();queenPicker.addEventListener('change',()=>{if(!queenPicker.value)return;awardRoyalQueen(queenPicker.value,false)});$('#royalGoogleSearch').addEventListener('click',()=>{const q=$('#royalGoogleQuery').value.trim();const url='https://www.google.com/search?tbm=isch'+(q?'&q='+encodeURIComponent(q):'');const win=window.open(url,'_blank');if(!win)location.href=url});$('#pasteRoyalImage').addEventListener('click',pasteRoyalImage);$('#royalPasteTarget').addEventListener('paste',e=>{const targetId=$('#royalQueenPicker').value||data.royalQueenId;const item=[...(e.clipboardData?.items||[])].find(x=>x.type.startsWith('image/'));if(item&&targetId){e.preventDefault();const blob=item.getAsFile();if(blob)applyRoyalPastedBlob(blob,targetId)}else if(e.clipboardData?.getData('text/plain')){const value=e.clipboardData.getData('text/plain').trim();if(/^https:\/\//i.test(value))$('#royalGoogleQuery').value=value}});picker.addEventListener('change',async e=>{const file=e.target.files&&e.target.files[0];if(!file)return;if(!file.type.startsWith('image/')){toast('Please choose an image.');return}try{await storeSplashPicture(file);splashPicture=file;showSplashPicture(file);toast('Picture saved for Royal Splash.')}catch(err){console.error(err);toast('Could not save picture. Browser storage may be unavailable.')}});$('#clearRoyalSplash').addEventListener('click',async()=>{await deleteSplashPicture();if(splashObjectUrl)URL.revokeObjectURL(splashObjectUrl);splashObjectUrl=null;$('#splashPreview').removeAttribute('src');$('#splashPreview').classList.add('hidden');$('#splashImageStatus').textContent='No picture selected yet.';$('#playRoyalSplash').disabled=true;picker.value='';splashPicture=null;toast('Selected picture removed. Other vault data is unchanged.')});$('#playRoyalSplash').addEventListener('click',openRoyalSplash);$('#replayRoyalSplash').addEventListener('click',openRoyalSplash);$('#closeRoyalSplash').addEventListener('click',closeRoyalSplash);$('#royalSplashOverlay').addEventListener('click',e=>{if(e.target.id==='royalSplashOverlay')closeRoyalSplash()});loadSplashPicture().then(blob=>{const queen=profileList().find(p=>p.id===data.royalQueenId);if(queen&&queen.image){setRoyalSplashFromProfile(queen);return}if(blob){splashPicture=blob;showSplashPicture(blob)}})}
 function closeRoyalSplash(){splashRunId++;cancelAnimationFrame(splashFrame);$('#royalSplashOverlay').classList.add('hidden');document.body.style.overflow=''}
-function drawRoyalLiquid(ctx,progress,amount,w,h){
- // Abstract glossy paint overlay: full-screen cover, contraction, then a clean fade-out.
- const t=Math.max(0,Math.min(1,progress));
- const shrinkEnd=.84;const shrink=Math.min(1,Math.max(0,(t-.28)/(shrinkEnd-.28)));
- const scale=1.22-.88*(shrink*shrink*(3-2*shrink));
- const alpha=t<.86?1:Math.max(0,1-(t-.86)/.14);
- const cx=w/2,cy=h/2;
- ctx.save();ctx.translate(cx,cy);ctx.scale(scale,scale);ctx.globalAlpha=alpha;
- const grad=ctx.createLinearGradient(-w*.45,-h*.5,w*.4,h*.5);grad.addColorStop(0,'#fff');grad.addColorStop(.52,'#f4f2ee');grad.addColorStop(1,'#d9d7d3');
- ctx.fillStyle=grad;ctx.shadowColor='rgba(255,255,255,.3)';ctx.shadowBlur=18;
- // Broad irregular paint sheet, intentionally extending beyond the screen edges.
- const x=w*.57,y=h*.62;ctx.beginPath();ctx.moveTo(-x,-y*.9);ctx.quadraticCurveTo(-x*.85,-y*1.15,-x*.2,-y*1.08);ctx.quadraticCurveTo(x*.45,-y*1.2,x,-y*.9);ctx.lineTo(x*1.04,y*.65);ctx.quadraticCurveTo(x*.8,y*1.12,x*.18,y*1.06);ctx.quadraticCurveTo(-x*.48,y*1.18,-x,y*.84);ctx.closePath();ctx.fill();
- // Irregular windows reveal random sections of the picture underneath.
- ctx.globalCompositeOperation='destination-out';const holes=amount==='light'?9:amount==='heavy'?5:7;
- for(let i=0;i<holes;i++){const a=i*2.399963;const rx=Math.sin(i*7.1)*w*.33,ry=Math.cos(i*4.7)*h*.34;const r=Math.min(w,h)*(amount==='heavy'?.055:amount==='light'?.095:.075);ctx.beginPath();ctx.ellipse(rx,ry,r*(.65+(i%3)*.25),r*(.55+(i%2)*.5),a,0,Math.PI*2);ctx.fill()}
- ctx.globalCompositeOperation='source-over';ctx.shadowBlur=0;
- // Separate, rounded paint drops with clear space between each one.
- const drops=amount==='light'?12:amount==='heavy'?28:20;
- for(let i=0;i<drops;i++){const a=i*2.399963;const orbit=Math.min(w,h)*(.43+(i%4)*.055);const dx=Math.cos(a)*orbit,dy=Math.sin(a)*orbit;const r=Math.min(w,h)*(.012+(i%4)*.004);ctx.fillStyle=i%3===0?'#fff':'#f4f2ef';ctx.beginPath();ctx.ellipse(dx,dy,r*.78,r*1.2,a*.2,0,Math.PI*2);ctx.fill();ctx.fillStyle='rgba(255,255,255,.7)';ctx.beginPath();ctx.ellipse(dx-r*.18,dy-r*.35,r*.2,r*.35,0,0,Math.PI*2);ctx.fill()}
- // Glossy liquid streaks.
- ctx.strokeStyle='rgba(255,255,255,.82)';ctx.lineCap='round';ctx.lineWidth=Math.max(3,Math.min(w,h)*.012);for(let i=0;i<5;i++){const yy=(i-2)*h*.13;ctx.beginPath();ctx.moveTo(-w*.35,yy);ctx.bezierCurveTo(-w*.12,yy-h*.07,w*.12,yy+h*.06,w*.34,yy-h*.015);ctx.stroke()}
- ctx.restore();
+function drawRoyalLiquid(ctx,x,y,progress,amount,w,h){
+ const k=Math.max(0,Math.min(1,(progress-.48)/.52));if(k<=0)return;const ease=1-Math.pow(1-k,2);const spread=(amount==='heavy'?1.32:amount==='light'?.82:1)*ease;const base=amount==='heavy'?Math.min(w,h)*.19:amount==='light'?Math.min(w,h)*.12:Math.min(w,h)*.155;
+ ctx.save();ctx.translate(x,y);ctx.scale(spread,spread);ctx.lineCap='round';ctx.lineJoin='round';
+ const grad=ctx.createLinearGradient(-base,-base,base,base);grad.addColorStop(0,'#ffffff');grad.addColorStop(.48,'#f5f3ef');grad.addColorStop(1,'#d9d7d3');
+ ctx.fillStyle=grad;ctx.strokeStyle='rgba(255,255,255,.98)';ctx.shadowColor='rgba(255,255,255,.32)';ctx.shadowBlur=18;
+ // broad irregular central impact with rounded lobes
+ ctx.beginPath();ctx.moveTo(-base*1.55,-base*.18);ctx.bezierCurveTo(-base*1.45,-base*.95,-base*.55,-base*1.05,-base*.18,-base*.72);ctx.bezierCurveTo(base*.18,-base*1.42,base*.78,-base*1.12,base*.78,-base*.48);ctx.bezierCurveTo(base*1.52,-base*.62,base*1.72,base*.12,base*1.05,base*.4);ctx.bezierCurveTo(base*.92,base*1.02,base*.18,base*1.18,-base*.22,base*.78);ctx.bezierCurveTo(-base*.82,base*1.05,-base*1.62,base*.65,-base*1.55,-base*.18);ctx.closePath();ctx.fill();
+ // thick elastic ribbons radiating from the impact
+ ctx.lineWidth=base*.25;for(let i=0;i<5;i++){const a=i*Math.PI*2/5-.4;const ex=Math.cos(a)*base*(1.55+(i%2)*.35),ey=Math.sin(a)*base*(1.35+(i%3)*.22);ctx.beginPath();ctx.moveTo(Math.cos(a)*base*.35,Math.sin(a)*base*.3);ctx.bezierCurveTo(Math.cos(a+.55)*base*.9,Math.sin(a-.35)*base*.9,ex*.72,ey*.72,ex,ey);ctx.stroke()}
+ // large rounded suspended droplets
+ const drops=[[1.65,-.75,.18],[-1.8,-.52,.15],[1.45,1.05,.13],[-1.2,1.32,.12],[.15,-1.72,.11]];drops.forEach(([dx,dy,r],i)=>{ctx.beginPath();ctx.ellipse(dx*base,dy*base,base*r,base*r*(i%2?1.35:1),dx*.25,0,Math.PI*2);ctx.fill()});
+ // glossy highlights
+ ctx.shadowBlur=0;ctx.strokeStyle='rgba(255,255,255,.88)';ctx.lineWidth=Math.max(2,base*.035);ctx.beginPath();ctx.moveTo(-base*.8,-base*.35);ctx.quadraticCurveTo(-base*.45,-base*.82,0,-base*.78);ctx.stroke();ctx.restore();
 }
 function openRoyalSplash(){
- const blob=splashPicture||null;const src=$('#splashPreview').src;if(!blob&&!src)return toast('Choose a picture first.');
- const img=new Image();const drawRoyalSplash=()=>{
-  const overlay=$('#royalSplashOverlay'),canvas=$('#royalSplashCanvas'),ctx=canvas.getContext('2d');overlay.classList.remove('hidden');document.body.style.overflow='hidden';
-  const dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.floor(innerWidth*dpr);canvas.height=Math.floor(innerHeight*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
-  const w=innerWidth,h=innerHeight;const coverScale=Math.max(w/img.width,h/img.height),iw=img.width*coverScale,ih=img.height*coverScale,ix=(w-iw)/2,iy=(h-ih)/2;
-  const amount=$('#splashAmount').value,speed=$('#splashSpeed').value;const duration=speed==='slow'?12000:speed==='fast'?8000:10000;
-  const started=performance.now(),run=++splashRunId;
-  function frame(now){if(run!==splashRunId)return;const t=Math.min(1,(now-started)/duration);ctx.clearRect(0,0,w,h);ctx.drawImage(img,ix,iy,iw,ih);drawRoyalLiquid(ctx,t,amount,w,h);
-   // At the beginning, the sheet fully covers the frame; at the end it contracts and fades away.
-   if(t<1)splashFrame=requestAnimationFrame(frame);else{ctx.clearRect(0,0,w,h);ctx.drawImage(img,ix,iy,iw,ih);overlay.classList.add('hidden');document.body.style.overflow='';}
+ const preview=$('#splashPreview');const source=splashPicture||null;
+ if(!source&&!preview.src)return toast('Choose a picture or select a Queen with a saved profile photo first.');
+ const img=new Image();
+ const draw=(image)=>{
+  const overlay=$('#royalSplashOverlay'),canvas=$('#royalSplashCanvas'),ctx=canvas.getContext('2d');
+  if(!ctx)return toast('Animation is not supported by this browser.');
+  overlay.classList.remove('hidden');document.body.style.overflow='hidden';
+  const dpr=Math.min(window.devicePixelRatio||1,2),w=innerWidth,h=innerHeight;
+  canvas.width=Math.floor(w*dpr);canvas.height=Math.floor(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+  const scale=Math.max(w/image.width,h/image.height),iw=image.width*scale,ih=image.height*scale,ix=(w-iw)/2,iy=(h-ih)/2;
+  const amount=$('#splashAmount').value,speed=$('#splashSpeed').value;
+  const intro=speed==='slow'?2600:speed==='fast'?1300:1900,total=10000;
+  const count=amount==='light'?18:amount==='heavy'?54:34;
+  const drops=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,r:3+Math.random()*12,delay:Math.random()*.55,dx:(Math.random()-.5)*w*.55,dy:(Math.random()-.5)*h*.5}));
+  const rays=Array.from({length:count+10},()=>({a:Math.random()*Math.PI*2,d:Math.random()*Math.min(w,h)*.43,r:3+Math.random()*12}));
+  const began=performance.now(),run=++splashRunId;
+  function frame(now){
+   if(run!==splashRunId)return;
+   const elapsed=now-began,t=Math.min(1,elapsed/intro),fade=elapsed<7000?1:Math.max(0,1-(elapsed-7000)/3000);
+   ctx.clearRect(0,0,w,h);ctx.globalAlpha=1;ctx.drawImage(image,ix,iy,iw,ih);
+   if(elapsed<intro){
+    const e=t*t*(3-2*t),x=w*.08+(w*.5-w*.08)*e,y=h*.12+(h*.52-h*.12)*e;
+    drawRoyalLiquid(ctx,x,y,t,amount,w,h);
+    ctx.save();ctx.globalAlpha=.98;ctx.fillStyle='#fff';ctx.shadowColor='#fff';ctx.shadowBlur=20;ctx.beginPath();ctx.ellipse(x,y,amount==='heavy'?28:19,amount==='heavy'?36:25,-.3,0,Math.PI*2);ctx.fill();ctx.restore();
+    drops.forEach((d,i)=>{const q=Math.max(0,Math.min(1,(t-d.delay)/(1-d.delay)));ctx.save();ctx.globalAlpha=.95;ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(d.x+d.dx*q,d.y+d.dy*q,d.r,d.r*1.35,.2,0,Math.PI*2);ctx.fill();ctx.restore()});
+    if(t>.65){const hit=(t-.65)/.35;ctx.save();ctx.fillStyle='#fff';ctx.shadowColor='#fff';ctx.shadowBlur=16;ctx.beginPath();ctx.ellipse(w*.5,h*.52,Math.min(w,h)*.22*hit,Math.min(w,h)*.15*hit,-.2,0,Math.PI*2);ctx.fill();rays.forEach(r=>{ctx.beginPath();ctx.ellipse(w*.5+Math.cos(r.a)*r.d*hit,h*.52+Math.sin(r.a)*r.d*hit,r.r*hit,r.r*1.4*hit,r.a,0,Math.PI*2);ctx.fill()});ctx.restore()}
+   }else{
+    const pulse=1+Math.sin((elapsed-intro)/650)*.025;ctx.save();ctx.globalAlpha=fade;ctx.translate(w*.5,h*.52);ctx.scale(pulse,pulse);drawRoyalLiquid(ctx,0,0,1,amount,w,h);ctx.fillStyle='rgba(255,255,252,.97)';ctx.shadowColor='rgba(255,255,255,.7)';ctx.shadowBlur=18;ctx.beginPath();ctx.ellipse(0,0,amount==='heavy'?Math.min(w,h)*.19:Math.min(w,h)*.14,amount==='heavy'?Math.min(w,h)*.13:Math.min(w,h)*.10,-.2,0,Math.PI*2);ctx.fill();rays.forEach(r=>{ctx.beginPath();ctx.ellipse(Math.cos(r.a)*r.d,Math.sin(r.a)*r.d,r.r,r.r*1.3,r.a,0,Math.PI*2);ctx.fill()});ctx.restore();
+   }
+   if(elapsed<total)splashFrame=requestAnimationFrame(frame);else{ctx.clearRect(0,0,w,h);overlay.classList.add('hidden');document.body.style.overflow='';}
   }
   splashFrame=requestAnimationFrame(frame);
  };
- if(blob){const tempUrl=URL.createObjectURL(blob);img.onload=()=>{URL.revokeObjectURL(tempUrl);drawRoyalSplash()};img.onerror=()=>{URL.revokeObjectURL(tempUrl);toast('Could not load the selected picture.')};img.src=tempUrl;}
- else{img.onload=drawRoyalSplash;img.onerror=()=>toast('Could not load the selected picture.');img.src=src;}
+ if(source){const url=URL.createObjectURL(source);img.onload=()=>{URL.revokeObjectURL(url);draw(img)};img.onerror=()=>{URL.revokeObjectURL(url);toast('Could not load the selected picture.')};img.src=url;}
+ else{img.onload=()=>draw(img);img.onerror=()=>toast('Could not load the selected picture.');img.src=preview.src;}
 }
 
-
-readBattery();initLock();initSettings();initCustomization();initRoyalSplash();renderQueenHistory();renderProfiles();renderMedia();updateStats();restoreSavedVideos();if(data.pin){$('#pinPanel').classList.remove('hidden');$('#pinTitle').textContent='Enter your PIN';$('#pinHint').textContent='Your private vault is protected.';$('#pinAction').textContent='Unlock Vault';$('#pinConfirm').classList.add('hidden')}else{$('#pinPanel').classList.add('hidden');$('#batteryMessage').textContent='Tap the battery ring five times to create your private PIN.'}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js?v=19').then(r=>r.update()).catch(()=>{});}readBattery();initLock();initSettings();initCustomization();initRoyalSplash();renderQueenHistory();renderProfiles();renderMedia();updateStats();restoreSavedVideos();if(data.pin){$('#pinPanel').classList.remove('hidden');$('#pinTitle').textContent='Enter your PIN';$('#pinHint').textContent='Your private vault is protected.';$('#pinAction').textContent='Unlock Vault';$('#pinConfirm').classList.add('hidden')}else{$('#pinPanel').classList.add('hidden');$('#batteryMessage').textContent='Tap the battery ring five times to create your private PIN.'}
 

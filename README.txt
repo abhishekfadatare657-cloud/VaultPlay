@@ -13,4 +13,4 @@ Existing profiles, video IndexedDB, PIN, battery lock, customization settings, g
 Version 19.0: Added a performer selector below Animation speed. Selecting a performer transfers the single Queen title and automatically uses her saved profile photo for the Royal Splash animation. A photo must already be saved on that performer profile.
 
 
-Version 18 additions: Google Images search field/button, clipboard image paste into the selected performer profile and Royal Splash preview, plus a persistent Queen award history (portrait, name, date and time) on Home and Settings.
+Version 19 additions: Google Images search field/button, clipboard image paste into the selected performer profile and Royal Splash preview, plus a persistent Queen award history (portrait, name, date and time) on Home and Settings.
