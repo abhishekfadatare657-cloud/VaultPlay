@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 240" role="img" aria-label="Royal winner medallion">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0b4"/><stop offset=".45" stop-color="#c5a15a"/><stop offset="1" stop-color="#80571f"/></linearGradient></defs>
+<path d="M57 145 L40 224 L109 187 L180 224 L163 145" fill="#720f26" stroke="url(#g)" stroke-width="7" stroke-linejoin="round"/>
+<circle cx="110" cy="100" r="88" fill="#080809" stroke="url(#g)" stroke-width="13"/>
+<circle cx="110" cy="100" r="73" fill="#720f26" stroke="#f2d58c" stroke-width="3"/>
+<path d="M64 91 L83 106 L94 68 L110 94 L127 68 L138 106 L157 91 L149 127 L72 127Z" fill="url(#g)" stroke="#fff0b4" stroke-width="3"/>
+<text x="110" y="153" fill="#fff0b4" font-family="Arial,sans-serif" font-size="18" font-weight="700" text-anchor="middle" letter-spacing="2">QUEEN</text>
+</svg>

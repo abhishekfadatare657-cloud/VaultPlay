@@ -1,8 +1,10 @@
 VAULTPLAY — THE QUEEN'S SECRET VAULT
-Version 14.0
+Version 16.0 — Royal Queen Award
 
-This is the complete static web app project. Upload the contents of the VAULTPLAY_COMPLETE folder to the root of the existing GitHub repository's main branch, replacing the previous project files, then wait for GitHub Pages to finish deploying.
+Upload the contents of this folder to the root of the existing GitHub repository main branch, replacing previous files, then wait for GitHub Pages deployment.
 
-Version 14 adds expanded appearance customization in Settings and persistent local saving for customization preferences. Customization is stored in this browser on this device. Clearing browser/site data can remove locally stored information.
+Version 16 adds a single-winner Queen of VAULTPLAY award. The winner profile ID is stored in the existing vault data record in localStorage, so the title and badge remain after refresh and app/browser reopen on the same browser/device. Awarding another profile replaces the previous winner. The award status is included in app backups and is removed when Clear App Data is used.
 
-Existing project features and data-storage keys are retained. This ZIP has been syntax-checked and its archive integrity verified; it has not been tested on a physical Android device or deployed to GitHub Pages.
+The Settings page retains the existing Royal Splash picture picker, intensity and speed controls. The full-screen canvas animation now uses a larger glossy white liquid-paint impact with thick elastic-looking ribbons and rounded droplets. Awarding a profile plays the saved splash animation when a picture has been selected.
+
+Existing profiles, video IndexedDB, PIN, battery lock, customization settings, games, and other data keys are retained. Local browser storage can still be erased by clearing site data or using Clear App Data.

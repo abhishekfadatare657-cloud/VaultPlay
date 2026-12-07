@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" preserveAspectRatio="xMidYMid slice">
+<defs>
+ <linearGradient id="paint" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".45" stop-color="#f4f1ec"/><stop offset=".78" stop-color="#d8d5d0"/><stop offset="1" stop-color="#fff"/></linearGradient>
+ <filter id="gloss" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="9" result="b"/><feOffset dy="9" result="o"/><feComponentTransfer><feFuncA type="linear" slope=".25"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g fill="url(#paint)" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" filter="url(#gloss)">
+ <path d="M-80 835 C95 665 130 495 285 420 C395 366 500 410 580 330 C655 255 686 150 790 115 C735 260 825 340 930 390 C790 445 758 570 660 650 C540 750 410 740 330 845 C245 960 135 1050 -80 1110Z"/>
+ <path d="M-40 675 C110 590 170 480 255 395 C210 550 280 605 410 610 C270 675 195 780 -40 850Z"/>
+ <path d="M490 440 C605 350 610 230 735 170 C680 310 760 385 900 410 C750 450 680 540 590 610Z"/>
+ <path d="M170 835 C310 735 370 745 470 680 C420 800 340 900 205 960Z"/>
+</g>
+<g fill="url(#paint)" stroke="#fff" stroke-width="4">
+ <ellipse cx="145" cy="330" rx="35" ry="65" transform="rotate(28 145 330)"/>
+ <ellipse cx="780" cy="690" rx="42" ry="70" transform="rotate(-25 780 690)"/>
+ <ellipse cx="540" cy="170" rx="24" ry="43"/>
+ <circle cx="350" cy="260" r="22"/><circle cx="690" cy="810" r="18"/><circle cx="90" cy="930" r="16"/>
+ <circle cx="835" cy="250" r="13"/><circle cx="440" cy="1010" r="20"/><circle cx="250" cy="160" r="12"/>
+</g>
+</svg>
